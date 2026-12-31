@@ -1,0 +1,6 @@
+{
+  "name": "Mondial eFootball",
+  "description": "منصة الألعاب الإلكترونية العالمية لمنافسات eFootball 2027، الدوريات الوطنية، البطولات الفرعية، المتجر الولائي الموثق، والحفل الرسمي للجوائز الـ 18.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

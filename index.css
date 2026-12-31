@@ -1,0 +1,377 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-navy-950: #060b19;
+  --color-navy-900: #0b132b;
+  --color-navy-800: #111c3a;
+  --color-navy-700: #18274d;
+  --color-navy-600: #223666;
+  --color-ocean-500: #0ea5e9;
+  --color-ocean-400: #38bdf8;
+  --color-gold-600: #d97706;
+  --color-gold-500: #f59e0b;
+  --color-gold-400: #fbbf24;
+  --color-gold-300: #fde68a;
+  --font-display: "Cairo", "Tajawal", sans-serif;
+  --font-sans: "Tajawal", "Cairo", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #060b19;
+    color: #f1f5f9;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luxury AAA Esports Midnight Canvas (#060B19 -> #0B132B) */
+.bg-arena {
+  background: linear-gradient(165deg, #060b19 0%, #081024 48%, #0b132b 100%);
+  background-image:
+    radial-gradient(ellipse 75% 48% at 50% -10%, rgba(14, 165, 233, 0.16), transparent 62%),
+    radial-gradient(ellipse 55% 40% at 88% 92%, rgba(245, 158, 11, 0.1), transparent 58%),
+    radial-gradient(ellipse 45% 35% at 10% 60%, rgba(14, 165, 233, 0.06), transparent 60%),
+    linear-gradient(165deg, #060b19 0%, #081024 48%, #0b132b 100%);
+}
+
+/* Glassmorphism Structural Surfaces */
+.glass-card {
+  background: linear-gradient(160deg, rgba(17, 28, 58, 0.68) 0%, rgba(11, 19, 43, 0.78) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(2, 6, 23, 0.42);
+}
+
+.glass-card-hover {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.glass-card-hover:hover {
+  border-color: rgba(14, 165, 233, 0.35);
+  box-shadow: 0 14px 36px rgba(2, 6, 23, 0.56), 0 0 24px rgba(14, 165, 233, 0.08);
+  transform: translateY(-2px);
+}
+
+/* Floating Glass Bottom Navigation Dock */
+.glass-nav-float {
+  background: linear-gradient(180deg, rgba(11, 19, 43, 0.84) 0%, rgba(6, 11, 25, 0.92) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.62), 0 0 1px rgba(255, 255, 255, 0.18) inset;
+}
+
+/* Gold metallic surface (#F59E0B -> #FDE68A accents) */
+.surface-gold-soft {
+  background: linear-gradient(145deg, rgba(245, 158, 11, 0.16) 0%, rgba(17, 28, 58, 0.86) 52%, rgba(11, 19, 43, 0.92) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(253, 230, 138, 0.28);
+  box-shadow: 0 12px 34px rgba(2, 6, 23, 0.45), 0 0 32px rgba(245, 158, 11, 0.07);
+}
+
+/* Primary metallic gold CTA button */
+.gold-gradient-btn {
+  background: linear-gradient(135deg, #fde68a 0%, #fbbf24 44%, #f59e0b 100%);
+  color: #060b19;
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.28);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.gold-gradient-btn:hover {
+  filter: brightness(1.07);
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.38);
+}
+
+.gold-gradient-btn:active {
+  transform: scale(0.98);
+}
+
+/* Primary electric sky blue CTA button */
+.sky-gradient-btn {
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 60%, #0284c7 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(14, 165, 233, 0.26);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease;
+}
+
+.sky-gradient-btn:hover {
+  filter: brightness(1.08);
+}
+
+/* Metallic gold display heading accent */
+.text-gold-metallic {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 42%, #f59e0b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle luxury shimmer sweep for Gold/Silver winner cards & badges */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(140%) skewX(-18deg);
+  }
+  55%,
+  100% {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+}
+
+.shimmer-gold,
+.shimmer-silver {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-gold::after,
+.shimmer-silver::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 48%;
+  pointer-events: none;
+  animation: shimmer-sweep 5.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.shimmer-gold::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(253, 230, 138, 0.16) 50%,
+    transparent 100%
+  );
+}
+
+.shimmer-silver::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(226, 232, 240, 0.13) 50%,
+    transparent 100%
+  );
+}
+
+/* Subtle shimmer glow for verified creator icons */
+@keyframes verified-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 2px rgba(14, 165, 233, 0.45));
+  }
+  50% {
+    filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.9));
+  }
+}
+
+.animate-verified-glow {
+  animation: verified-glow 3.2s ease-in-out infinite;
+}
+
+/* Smooth page transition on tab switch */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Ceremony Auto-Scroll vertical ticker */
+@keyframes ceremony-scroll-y {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-ceremony-scroll {
+  animation: ceremony-scroll-y 26s linear infinite;
+}
+
+.animate-ceremony-scroll:hover {
+  animation-play-state: paused;
+}
+
+.animate-ceremony-scroll-slow {
+  animation: ceremony-scroll-y 52s linear infinite;
+}
+
+.animate-ceremony-scroll-slow:hover,
+.animate-ceremony-scroll-slow:active {
+  animation-play-state: paused;
+}
+
+/* Serene Ballon d'Or night gala stage spotlight */
+.bg-gala-stage {
+  background-color: #040814;
+  background-image:
+    radial-gradient(ellipse 68% 48% at 50% 0%, rgba(253, 230, 138, 0.16), transparent 62%),
+    radial-gradient(ellipse 46% 36% at 50% 42%, rgba(245, 158, 11, 0.09), transparent 68%),
+    radial-gradient(ellipse 70% 50% at 15% 95%, rgba(14, 165, 233, 0.1), transparent 60%);
+}
+
+.bg-gala-stage-silver {
+  background-color: #040814;
+  background-image:
+    radial-gradient(ellipse 68% 48% at 50% 0%, rgba(226, 232, 240, 0.15), transparent 62%),
+    radial-gradient(ellipse 46% 36% at 50% 42%, rgba(148, 163, 184, 0.08), transparent 68%),
+    radial-gradient(ellipse 70% 50% at 85% 95%, rgba(14, 165, 233, 0.11), transparent 60%);
+}
+
+.bg-gala-stage-bronze {
+  background-color: #040814;
+  background-image:
+    radial-gradient(ellipse 68% 48% at 50% 0%, rgba(205, 127, 50, 0.16), transparent 62%),
+    radial-gradient(ellipse 46% 36% at 50% 42%, rgba(205, 127, 50, 0.08), transparent 68%),
+    radial-gradient(ellipse 70% 50% at 50% 95%, rgba(14, 165, 233, 0.08), transparent 60%);
+}
+
+@keyframes stage-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-stage-enter {
+  animation: stage-enter 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Subtle trophy podium glow */
+@keyframes podium-sheen {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.animate-podium-sheen {
+  animation: podium-sheen 4s ease-in-out infinite;
+}
+
+/* Modal & sheet entry */
+@keyframes sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheet-up 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Slow horizontal pitch scroll for 60s video squad walkthrough preview */
+@keyframes squad-pan {
+  0% {
+    transform: translateX(0%);
+  }
+  50% {
+    transform: translateX(18%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-squad-pan {
+  animation: squad-pan 18s ease-in-out infinite;
+}
+
+/* Safe area bottom padding for mobile browsers */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(6, 11, 25, 0.75);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ceremony-scroll,
+  .animate-ceremony-scroll-slow,
+  .animate-stage-enter,
+  .animate-podium-sheen,
+  .animate-squad-pan,
+  .animate-sheet-up,
+  .animate-page-enter,
+  .animate-verified-glow,
+  .shimmer-gold::after,
+  .shimmer-silver::after {
+    animation: none !important;
+  }
+}
+
+/* Hide floating "Powered by Netlify" badge at the bottom of the screen */
+a[href*="netlify.com"][style*="fixed"],
+a[href*="netlify.app"][style*="fixed"],
+iframe[title*="Netlify"],
+div[style*="z-index: 2147483647"] a[href*="netlify"],
+.netlify-badge,
+#netlify-badge,
+[class*="netlify-badge"],
+[id*="netlify-badge"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
